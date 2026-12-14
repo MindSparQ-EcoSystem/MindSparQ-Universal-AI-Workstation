@@ -1,0 +1,1007 @@
+# **MindSparQ Universal AI – Complete Application Development Plan**
+
+
+
+Product Architecture Proposal
+
+Android + Desktop + Cloud
+
+
+
+तपाईंले बनाउन खोज्नुभएको Application सामान्य AI Chatbot होइन। यो एउटा **Universal Personal AI Workstation + Mobile Local AI Runtime + AI Model Server** हो।
+
+यसको सबैभन्दा महत्त्वपूर्ण अवधारणा यस्तो हुनेछ:
+
+> तपाईंको Samsung Galaxy Note10+ मा AI Models डाउनलोड, व्यवस्थापन र रन गर्न सकिनेछ। त्यही मोबाइलले आफ्नो AI Engine लाई Local Server बनाउनेछ। त्यसपछि USB Cable, Wi-Fi वा Hotspot मार्फत Laptop, OpenCode, Antigravity र अन्य OpenAI-compatible applications ले मोबाइलको AI प्रयोग गर्न सक्नेछन्। इन्टरनेट नभए पनि मोबाइलमा उपलब्ध Local Models चलिरहनेछन्।
+
+यसलाई तीनवटा उत्पादनको संयोजनका रूपमा डिजाइन गर्नुपर्छ:
+
+1. **Universal AI Workspace:** ChatGPT, Gemini र Claude-जस्तो बहुकार्य गर्ने Interface।
+2. **Mobile AI Runtime:** Colibri-जस्तो Offline Model Execution र Optimization Engine।
+3. **AI Server & Gateway:** मोबाइलका Models लाई Laptop तथा अन्य Applications मा उपलब्ध गराउने Server।
+
+एउटा महत्त्वपूर्ण Engineering निर्णय: सबै सुविधा एउटै ठूलो एपभित्र अव्यवस्थित रूपमा राख्नु हुँदैन। साझा Core Engine, अलग-अलग Modules र स्पष्ट API Architecture बनाउनुपर्छ।
+
+## **1. पहिले Model सम्बन्धी स्पष्टता**
+
+तपाईंले उल्लेख गर्नुभएको Kimi को नाम सम्भवतः **Kimi K2.5** वा **Kimi K2** हो। Kimi K3.2 भनेर कुन प्रकाशित Model भन्नुभएको हो भन्ने निश्चित छैन। त्यसैले योजना कुनै एउटा Model मा निर्भर नराखी Model Registry र Runtime Adapter आधारित बनाउनेछौँ।
+
+**Target Model Strategy**
+
+[Kimi AI أداة الذكاء الاصطناعي الأسطورية ! - نغمة جدة للاتصالات](https://images.openai.com/static-rsc-4/97vVqYbsXSPFt1sPIZi6XPD8mMR9l4DwFOA9CMGmIy7jaE52WqShF5yvEQe1NMQR3QkSopc4Zzb9sAPqjR3nUrytrBYcSjbN7mr4eKmMVpuu4Tb31HlcI9PkThZeuQ_Njh3wIEwQbD5WFSma757LyqaFamN7PUd9Ul6Fqs74c_A?purpose=inline)
+
+**Kimi Model Family**
+
+Large cloud models and compatible local distributions
+
+[Gemini – Google’s AI Assistant for Smart Conversations & Productivity – Daidu.ai](https://images.openai.com/static-rsc-4/ptJvxAnbpHSz9oKwhiZCWU9MTvmPl997rGrZd4wqTgvg18xJPt8X3ASwCANnmkTN4cvnMJqTW5csYg-Wx_SyU_pL6waVf_YLfxdwlsLklzd2H22udrktQ6oVGaeLOvjKRl8y4lJCZGtYV2I-4GwcwBjAGawfKX-wZYbv6TzRORU?purpose=inline)
+
+**Google Gemini**
+
+Latest available cloud models, API validation
+
+[OpenRouter Logo PNG & SVG Vector](https://images.openai.com/static-rsc-4/K7RQFCKJqVzYj0X2O7eVdccdwo8rnqizxYGsOZfuTpWU7LUrrljnGHpSNvYo-hLh6NdI3yiWsTNR6IXDzRoEzgUmb3b3P4dCEYs5NJcZu1P3ZOzJ4CfEYJ0d6jUd-_GgYm6lbrx9EEial25NPYuFmWlVoOQPzKazu9icH8Q_UOE?purpose=inline)
+
+**OpenRouter**
+
+Free model discovery, availability and routing
+
+[OpenCode Logo PNG Vector (SVG) Free Download](https://images.openai.com/static-rsc-4/J0oIyiFAiuperCam8lDhGMFELLoliSQvWcljuybmMrmGd9bOeFngg3NrT9FSjzbi1pYN4KeGXdsOBkpTqwrqFBQ2pjB9h-Se2e_G0jto-iR5C-WQ5RC-SAcojS11-CgXlnNboLWTuJRiRhnJqZqYeohTNHB7lDuB5rM9LBilBME?purpose=inline)
+
+**OpenCode Ecosystem**
+
+Coding agents and supported model providers
+
+**महत्त्वपूर्ण भिन्नता:** Kimi, Gemini र OpenRouter का सबै ठूला Cloud Models मोबाइलमै पूर्ण रूपमा डाउनलोड गरेर चलाउन मिल्दैन। केही मोडेलका खुला Weight उपलब्ध हुन्छन्; केही API बाट मात्र प्रयोग गर्न मिल्छन्। त्यसैले प्रत्येक Model को license, weight availability, quantization compatibility र hardware requirements छुट्टाछुट्टै जाँच गर्नुपर्छ।
+
+## **2. Product Architecture: एउटै Core, तीनवटा Execution Environments**
+
+यसको Architecture यस्तो बनाउँछु:
+
+# **MindSparQ Universal AI**
+
+One Workspace · Multiple Models · Multiple Devices
+
+**Android App**
+
+Local inference, chat, downloads, server
+
+**Desktop Client**
+
+Laptop workspace, coding, orchestration
+
+**Cloud Providers**
+
+Gemini, OpenRouter, Kimi APIs
+
+**Local Model Server**
+
+USB, Wi-Fi, LAN, offline serving
+
+**Shared AI Core**
+
+Model Registry · Provider Adapters · Runtime Manager · Context Engine · Agent Graph · Memory · Tools
+
+**Unified API Gateway**
+
+OpenAI-compatible API · Anthropic-compatible API · Streaming · Authentication
+
+### **Recommended technology stack**
+
+| Layer                | Technology                                |
+| -------------------- | ----------------------------------------- |
+| Android UI           | Kotlin + Jetpack Compose                  |
+| Native inference     | llama.cpp via JNI                         |
+| Additional inference | LiteRT-LM                                 |
+| Local database       | SQLite + FTS5                             |
+| Vector search        | sqlite-vec / native vector index          |
+| Desktop UI           | Tauri 2 + React + TypeScript              |
+| Shared contracts     | OpenAPI + JSON Schema                     |
+| Agent workflow       | Graph-based state machine                 |
+| API Server           | Kotlin/Ktor or native C++ runtime gateway |
+| Secure storage       | Android Keystore                          |
+| Model files          | SAF + app-managed storage                 |
+
+**मेरो सिफारिस:** Android मा Kotlin Native र Desktop मा Tauri प्रयोग गर्नुहोस्। एउटै Flutter UI सबै ठाउँमा जबर्जस्ती प्रयोग गर्नुभन्दा दुईवटा Native UI र साझा API Contract बढी व्यावहारिक हुन्छ।
+
+## **3. Model Hub – सबै Models को एकीकृत व्यवस्थापन**
+
+यो Application को सबैभन्दा महत्त्वपूर्ण Module मध्ये एक हो।
+
+### **A. Cloud Model Providers**
+
+| Provider           | Integration                      | मुख्य काम                          |
+| ------------------ | -------------------------------- | ---------------------------------- |
+| Google Gemini      | Official Gemini API              | Chat, coding, research, multimodal |
+| OpenRouter         | OpenAI-compatible API            | Multi-provider models              |
+| Kimi               | Official API                     | Large-context reasoning, coding    |
+| OpenCode providers | Supported provider configuration | Coding workflows                   |
+| Custom OpenAI API  | User-configured endpoint         | Other compatible services          |
+
+### **B. Daily Model Discovery**
+
+Model Hub मा एउटा Automated Discovery Service हुनेछ।
+
+**Daily Model Discovery Pipeline**
+
+1. **Provider Discovery**
+
+   Gemini, OpenRouter र supported model catalog बाट नयाँ Model Metadata ल्याउने।
+2. **Model Validation**
+
+   Model ID, provider, capabilities, pricing, free status र availability जाँच्ने।
+3. **Compatibility Validation**
+
+   Local Models को format, architecture, quantization र hardware requirement परीक्षण गर्ने।
+4. **Change Detection**
+
+   नयाँ Model, हटाइएको Model, मूल्य परिवर्तन र free-tier परिवर्तन पहिचान गर्ने।
+5. **Model Registry Update**
+
+   नयाँ नतिजा cache गर्ने र UI मा उपलब्ध गराउने।
+
+Daily + On-demand refresh
+
+यसमा एउटा महत्त्वपूर्ण नियम हुनेछ: **Free भनेर देखाइएको Model साँच्चिकै अहिले Free छ कि छैन भन्ने live validation गर्नुपर्छ।**
+
+OpenRouter मा `:free` भएका Models को सूची, rate limits र availability परिवर्तन भइरहन्छन्। केवल नाममा free भएको आधारमा उपलब्धता ग्यारेन्टी हुँदैन।
+
+### **C. Validation Dashboard**
+
+हरेक Model को विवरण:
+
+- Model ID र Provider
+- Model version तथा last updated
+- Free / Paid / Trial
+- Input तथा Output modality
+- Context window
+- Tool calling support
+- Structured output support
+- Image/audio/video support
+- Streaming support
+- Rate limits
+- Pricing
+- API health
+- Last successful validation
+- Local downloadable weights भए Download option
+- Local runtime compatibility
+
+Model लाई यी Status दिनुहोस्:
+
+`Discovered → Validating → Verified → Available → Degraded → Unavailable`
+
+कुनै API मा आफ्नो API Key प्रयोग गरेर वास्तविक Request सफल भएको अवस्थामा मात्र त्यसलाई Verified देखाउने।
+
+## **4. Local Model Manager – Download, Import र Runtime Optimization**
+
+तपाईंले भनेजस्तै मोबाइलको Storage बाट Model छान्ने र एपभित्रै Download गर्ने दुवै सुविधा चाहिन्छ।
+
+### **A. Model Download Center**
+
+[if you use AI frequently, one app you MUST have as a backup is Pocket Pal.  Run AI models locally on your phone, no internet required, total privacy (the code is open source).  Performance isn't… | Moj A.](https://images.openai.com/static-rsc-4/Uwn7yszLDkxQTDpuQAIkELNnjLihNzO0zYn9LkmYkmP14unmatJSFVYdCv6nItvUg-9Vu8F8zLGDJ_R6A0mAwj8d0UMOXeUA_rB0VztczEaYc76yyXu_Q-O4bUswNMqgpIKT6Nqm3KQuHu_bmQP5H5umBNjdjv9ke4m4XAsoQzA?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/posts/mojroid_if-you-use-ai-frequently-one-app-you-must-activity-7290683946739138562-qTJJ?utm_source=chatgpt.com)
+
+Features:
+
+- Hugging Face Model Hub integration
+- ModelScope integration
+- Direct GGUF URL import
+- Official repository download
+- Search by model name, family and size
+- Q2, Q3, Q4, Q5, Q6, Q8 quantization filters
+- Download pause, resume and cancel
+- Multi-part model downloads
+- SHA-256 checksum validation
+- Disk-space pre-check
+- Download progress and ETA
+- Model license and source verification
+- Duplicate model detection
+- Delete, move, rename and export
+
+### **B. Import From Phone Storage**
+
+Android Storage Access Framework प्रयोग गर्ने।
+
+**Select Model Source**
+
+**Internal Storage**
+
+Browse Downloads, Documents and custom folders
+
+Supported
+
+**USB / External Storage**
+
+USB OTG, external drives, imported files
+
+**Download From URL**
+
+Direct GGUF and supported model files
+
+**Model Repositories**
+
+Hugging Face and ModelScope
+
+Import गर्दा Model Metadata Reader ले निम्न कुरा जाँच्नेछ:
+
+- Architecture
+- Parameter count
+- Quantization type
+- Context length
+- Tokenizer
+- Supported modalities
+- Runtime compatibility
+- Estimated memory requirement
+
+### **C. Smart Model Optimizer**
+
+यहाँ Colibri बाट सिकेर अझ राम्रो Optimization Layer बनाउने।
+
+| Optimization          | Implementation                              |
+| --------------------- | ------------------------------------------- |
+| GGUF Quantization     | Q4/Q5/Q8 model selection                    |
+| Memory Mapping        | mmap जहाँ supported छ                       |
+| KV Cache Optimization | Quantized cache जहाँ supported छ            |
+| Context Management    | Dynamic context limits                      |
+| Prompt Caching        | Repeated prefix reuse                       |
+| Flash Attention       | Runtime/backend support भएमा                |
+| Speculative Decoding  | Compatible draft/target models              |
+| CPU Thread Tuning     | Device benchmark आधारित                     |
+| GPU Acceleration      | Vulkan/OpenCL/backend compatibility परीक्षण |
+| Model Offloading      | RAM र storage budget अनुसार                 |
+| Thermal Scheduling    | तापक्रम बढ्दा workload नियन्त्रण            |
+| Lazy Loading          | आवश्यक Model मात्र load गर्ने               |
+
+**विशेष निर्णय:** Android मा llama.cpp लाई प्राथमिक Local GGUF Runtime बनाउने। LiteRT-LM लाई छुट्टै compatible model backend का रूपमा राख्ने। सबै Model लाई एउटै runtime मा जबर्जस्ती चलाउनु हुँदैन।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+## **5. AI Workspace – ChatGPT, Gemini र Claude-जस्तो Interface**
+
+तपाईंले चाहनुभएको सबै काम एउटै Workspace मा हुनुपर्छ।
+
+[AI Chatbot Mobile App – Smart Conversations, Anytime by Ibrahim Khalil ✪ on Dribbble](https://images.openai.com/static-rsc-4/rFShr29QGNvkHS0H8SNTnXH2R-lnjlV3ETy_U_9lgDDcuD4kEwTBNJ__yNM3SrmWd-4dIkQHHDftPhkiG0EWBWbOAmawp9iYKk6hTRccGdW53e_P_oNChGj_eUGeiNNW0ZqZUsXJPbX3S7yXp1p8je159NnHPUNRaXOnbM8Sr4E?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/26827433-AI-Chatbot-Mobile-App-Smart-Conversations-Anytime?utm_source=chatgpt.com)
+
+### **Workspace Modules**
+
+**AI Chat**
+
+Multi-model conversations, attachments, streaming
+
+**Coding Studio**
+
+Code generation, debugging, refactoring, agents
+
+**Deep Research**
+
+Web research, citations, PDFs, reports
+
+**Image Studio**
+
+Image generation, editing, vision
+
+**Audio Studio**
+
+Speech-to-text, text-to-speech, audio tasks
+
+**Video Studio**
+
+Video generation, understanding, summarization
+
+**Document Studio**
+
+PDF, DOCX, PPTX, XLSX, Markdown
+
+**Agent Studio**
+
+Workflows, tools, MCP, skills, graph execution
+
+### **Model capability routing**
+
+हरेक Model को capability छुट्टै पहिचान गर्नुपर्छ।
+
+उदाहरण:
+
+| Task               | Preferred execution                  |
+| ------------------ | ------------------------------------ |
+| सामान्य Chat       | Local Small Model                    |
+| Complex Reasoning  | Kimi / Gemini Cloud                  |
+| Coding             | Kimi Coding / OpenRouter             |
+| Web Research       | Cloud Model + Search Tools           |
+| Image Generation   | Gemini Image / supported image APIs  |
+| Speech Recognition | Local Whisper-compatible engine      |
+| Voice Generation   | Local TTS वा Cloud Audio API         |
+| Video Generation   | Supported Cloud Video API            |
+| Document Analysis  | Local extraction + suitable AI model |
+| Offline Coding     | Local Coding Model                   |
+
+यहाँ एउटा महत्त्वपूर्ण सीमा छ: Chat Interface मा Image, Audio र Video का बटन देखाउँदैमा तिनले काम गर्दैनन्। प्रत्येक सुविधा वास्तविक compatible provider वा local engine सँग जोडिनुपर्छ। Provider नहुँदा त्यो सुविधा स्पष्ट रूपमा unavailable देखाउनुपर्छ।
+
+### **अतिरिक्त सुविधाहरू**
+
+- Conversation folders and search
+- Multiple chat sessions
+- Model switching within a conversation
+- Regenerate and edit messages
+- Compare two models
+- Export conversations
+- Markdown and code rendering
+- Artifact preview
+- File attachments
+- Voice input
+- System prompt editor
+- Token usage and cost tracker
+- Local and cloud conversation separation
+
+## **6. Agentic AI, Context Engineering र Graph Engineering**
+
+यो Application लाई सामान्य Chatbot भन्दा फरक बनाउने मुख्य भाग यही हो।
+
+### **A. Agentic AI Architecture**
+
+**User Objective**
+
+User submits a task
+
+**Intent & Task Planner**
+
+Understand, classify and break down tasks
+
+**Context Engineering Engine**
+
+Relevant files, memory, skills, project context
+
+Research Agent
+
+Coding Agent
+
+Document Agent
+
+Multimodal Agent
+
+**Graph Orchestrator**
+
+Dependencies, checkpoints, retries, state transitions
+
+**Verification & Human Approval**
+
+Validate outputs and approve consequential actions
+
+**Final Deliverable**
+
+### **B. Context Engineering**
+
+यसमा निम्न Features राख्ने:
+
+1. Dynamic Context Assembly
+2. Context Window Budgeting
+3. Semantic Retrieval
+4. Hybrid Search (Keyword + Vector)
+5. Conversation Summarization
+6. Context Compression
+7. Project-aware Context
+8. Repository Mapping
+9. File Dependency Awareness
+10. Memory Relevance Scoring
+11. Duplicate Context Detection
+12. Context Cache
+13. Long-term and Short-term Memory
+14. Context Provenance and Citations
+
+### **C. Graph Engineering**
+
+Task लाई Graph मा राखेर Execution गर्ने।
+
+उदाहरण:
+
+- Node 1: Requirement Analysis
+- Node 2: Research
+- Node 3: Architecture
+- Node 4: Implementation
+- Node 5: Testing
+- Node 6: Verification
+- Node 7: Delivery
+
+हरेक Node मा:
+
+- Input
+- Output
+- Dependencies
+- Model Selection
+- Execution State
+- Retry Policy
+- Token Budget
+- Checkpoint
+- Approval Requirement
+
+राख्ने।
+
+### **D. MCP + Skills Ecosystem**
+
+- MCP Server Registry
+- MCP Tool Discovery
+- Tool Schema Validation
+- Skill Installation
+- Skill Versioning
+- Skill Permissions
+- Skill Search
+- Project-specific Skills
+- Reusable Agent Templates
+- Tool Execution Logs
+
+तपाईंको पहिलेदेखि स्थापित Colibri को Plan → Approval → Build → Verify workflow, MCP/Skills र Project Memory अवधारणालाई यसमा साझा Core को रूपमा समावेश गर्नुपर्छ।&#x20;
+
+## **7. सबैभन्दा महत्त्वपूर्ण: Mobile AI Server – Laptop Connection**
+
+यो तपाईंको आवश्यकताको सबैभन्दा उपयोगी भाग हो।
+
+तपाईंको मोबाइलमा Model चलिरहेको छ। अब Laptop मा OpenCode खोल्नुभयो। Laptop मा Internet छैन। तर USB Cable बाट मोबाइल जोडिएको छ।
+
+तपाईंले OpenCode बाट Coding Request पठाउनुहुन्छ। Request मोबाइलको AI Server मा जान्छ। मोबाइलले आफ्नो Local Model बाट Response बनाउँछ र Laptop मा फर्काउँछ।
+
+यो सम्भव छ।
+
+### **Architecture**
+
+**Laptop – OpenCode / Antigravity**
+
+Coding editor, terminal, project files, AI client
+
+**USB Data Cable + ADB Port Forwarding**
+
+Local connection; no Internet required
+
+**Samsung Galaxy Note10+**
+
+**MindSparQ AI Gateway**
+
+OpenAI-compatible /v1 API
+
+**Local Model Runtime**
+
+llama.cpp · GGUF · Memory Manager
+
+**Local Model**
+
+Qwen / Gemma / compatible small model
+
+### **A. USB Connection**
+
+ADB को USB Port Forwarding प्रयोग गर्ने।
+
+उदाहरणका लागि:
+
+Laptop मा:
+
+```
+adb devices
+adb forward tcp:8000 tcp:8000
+```
+
+त्यसपछि Laptop बाट:
+
+```
+http://127.0.0.1:8000/v1
+```
+
+मा Request पठाउन सकिन्छ।
+
+यहाँ Android App को Server ले मोबाइलमा Port 8000 मा Local API उपलब्ध गराएको हुनुपर्छ। ADB USB Debugging सक्षम हुनुपर्छ।
+
+यो USB Internet Tethering भन्दा फरक हो। USB Tethering ले Internet Sharing गर्छ; ADB Port Forwarding ले Laptop बाट मोबाइलको Local Service पहुँच गर्न दिन्छ।
+
+### **B. OpenCode Integration**
+
+OpenCode ले Custom OpenAI-compatible provider समर्थन गर्छ। त्यसैले तपाईंको मोबाइल AI Server लाई OpenCode मा जोड्न सकिन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://opencode.ai\&sz=32)
+
+OpenCode+1
+
+
+
+उदाहरण Configuration:
+
+```
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "mindsparq-mobile/qwen-local",
+  "providers": {
+    "mindsparq-mobile": {
+      "name": "MindSparQ Phone AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8000/v1",
+        "apiKey": "{env:MINDSparQ_LOCAL_KEY}"
+      },
+      "models": {
+        "qwen-local": {
+          "name": "Phone Local Qwen",
+          "limit": {
+            "context": 8192,
+            "output": 2048
+          },
+          "capabilities": {
+            "tools": false,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
+  }
+}
+
+```
+
+यो उदाहरण हो। वास्तविक Model को Context, Tool Calling र Capabilities परीक्षणपछि मात्र Configuration मा राख्नुपर्छ। API Key पनि वास्तविक Server Key सँग मिल्नुपर्छ।
+
+**विशेष:** Coding Agent ले File Read/Write र Terminal Tools Laptop मै चलाउनेछ। मोबाइलले Model Inference मात्र गर्नेछ। यसले मोबाइललाई Laptop को पूर्ण Remote Controller बनाउनु पर्दैन।
+
+### **C. Antigravity Integration**
+
+Antigravity मा Custom OpenAI-compatible endpoint वा supported model provider उपलब्ध छ कि छैन भन्ने कुरा यसको वास्तविक Extension/API Compatibility परीक्षण गरेर निर्धारण गर्नुपर्छ।
+
+- Custom Endpoint उपलब्ध भए मोबाइलको API जोड्ने।
+- नभए समर्थित API-compatible coding client प्रयोग गर्ने।
+- OpenCode लाई पहिलो प्राथमिकता दिने, किनकि यसको Custom Provider Configuration आधिकारिक रूपमा उपलब्ध छ।
+
+### **D. Wi-Fi / Hotspot Connection**
+
+USB नभएको अवस्थामा:
+
+```
+Laptop
+   |
+Wi-Fi / Hotspot
+   |
+Samsung Note10+
+   |
+MindSparQ AI Server
+   |
+Local Model
+```
+
+यसमा LAN IP, Authentication, Firewall र Session Security राख्ने।
+
+### **E. Laptop मा Internet नभए पनि**
+
+Offline Local Inference Supported
+
+तलका सबै कुरा उपलब्ध हुन सक्छन्:
+
+- Local Model Chat
+- Local Coding
+- Local RAG
+- Local File Analysis
+- Local Agent Workflows
+- Local Embeddings
+- Local Voice Processing
+
+तर Cloud Gemini, OpenRouter र Cloud Kimi प्रयोग गर्न Internet चाहिन्छ। मोबाइलमा Internet नहुँदा ती उपलब्ध हुँदैनन्।
+
+## **8. Kimi K3, Gemini र OpenRouter का वास्तविक उपयोग**
+
+अब तपाईंको सबैभन्दा महत्त्वपूर्ण प्रश्नमा फर्कौँ: ठूलो Model लाई मोबाइल र Laptop दुवैमा कसरी प्रयोग गर्ने?
+
+### **Kimi K3 सम्बन्धी वास्तविकता**
+
+हाल उपलब्ध आधिकारिक Kimi documentation मा K3.1 Pro, K3, K2.7 Code, K2.6 र K2.5 देखिन्छन्। K3.2 नामको आधिकारिक Model ID मैले पुष्टि गर्न सकेको छैन।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.kimi.ai\&sz=32)
+
+kimi.ai+1
+
+
+
+Kimi K3 को घोषित आकार 2.8 ट्रिलियन Parameters हो, र यो MoE Architecture मा आधारित छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.kimi.com\&sz=32)
+
+Kimi
+
+
+
+Cloud execution recommended
+
+**Kimi K3 / K3.1 Pro**
+
+- Mobile: Official API
+- Laptop: Official API वा समर्थित Provider
+- Offline Mobile: पूर्ण Model चलाउन व्यावहारिक छैन
+- Offline Laptop: तपाईंको हालको Hardware मा व्यावहारिक छैन
+
+  **Local Model Strategy**
+- Samsung Note10+: साना Quantized Models
+- Laptop: उपलब्ध RAM अनुसार साना Models
+- Large Model: Cloud वा छुट्टै शक्तिशाली AI Server
+
+K3 को पूर्ण Weight डाउनलोड गर्न सकिने भए पनि त्यसलाई 12GB RAM भएको फोनमा चलाउन सकिन्छ भन्ने अर्थ हुँदैन। MoE मा Active Parameters मात्रले सम्पूर्ण Weight Memory आवश्यकता निर्धारण गर्दैन।
+
+### **Gemini Cloud Models**
+
+हालको आधिकारिक Model Lifecycle सूचीमा Gemini 4 Argon, Gemini 3.8 Flash, Gemini 3.8 Live र अन्य उपलब्ध Models देखिन्छन्।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://docs.cloud.google.com\&sz=32)
+
+Google Cloud Documentation
+
+
+
+यसकारण Gemini Model ID Hardcode नगरी API Catalog बाट Update गर्नुपर्छ।
+
+### **OpenRouter Free Models**
+
+OpenRouter को Free Model Catalog पनि Dynamic राख्ने।
+
+हालको Free Collection मा Muse Ember 1.1, Nemotron 3 Ultra र Nemotron 3.5 Super VL जस्ता Models देखिएका छन्। यी सूची र उपलब्धता समयअनुसार परिवर्तन हुन्छन्।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openrouter.ai\&sz=32)
+
+OpenRouter
+
+
+
+ध्यान दिनुहोस्: Free Models मा Rate Limits हुन्छन्। उदाहरणका लागि `:free` variants मा सामान्यतः 20 Requests/Minute र 50 Requests/Day सीमा हुन्छ, र OpenRouter को नीति परिवर्तन हुन सक्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openrouter.ai\&sz=32)
+
+OpenRouter
+
+
+
+**OpenCode को छुट्टै Free Model भण्डार भनेर नबुझ्नुहोस्।** OpenCode ले models.dev, Provider Catalog र User-configured Providers बाट Model उपलब्ध गराउँछ। OpenRouter Free Models त्यसमा जोड्न सकिन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://opencode.ai\&sz=32)
+
+OpenCode+1
+
+
+
+## **9. Security Architecture**
+
+यो एपले API Keys, Model Files, Documents, Projects र Laptop Connection व्यवस्थापन गर्ने भएकाले Security अनिवार्य छ।
+
+| Security Feature         | आवश्यक व्यवस्था             |
+| ------------------------ | --------------------------- |
+| API Key Vault            | Android Keystore            |
+| Local API Authentication | Random Token                |
+| USB Authentication       | Pairing + Token             |
+| LAN Security             | TLS where appropriate       |
+| File Permissions         | Scoped Storage              |
+| Model Validation         | SHA-256 + metadata          |
+| Agent Permissions        | Read / Write / Execute      |
+| Terminal Security        | User approval               |
+| MCP Security             | Tool allowlist              |
+| Audit Logs               | Local encrypted logs        |
+| Privacy                  | Local/cloud data separation |
+| Backup                   | Encrypted export            |
+
+विशेष रूपमा:
+
+- Local AI Server Default मा बन्द राख्ने।
+- बाहिरी Network मा खुला API Server नराख्ने।
+- Agent ले अनुमति नलिई Terminal Commands Execute गर्न नपाउने।
+- API Keys Chat History वा Logs मा नराख्ने।
+- Download गरिएको Model को License र Source देखाउने।
+- Cloud मा कुन Document पठाइँदै छ भन्ने जानकारी दिने।
+
+## **10. Performance Optimization – Note10+ का लागि**
+
+तपाईंको Note10+ मा सबैभन्दा महत्त्वपूर्ण समस्या RAM मात्र होइन, पुरानो SoC, Memory Bandwidth, Thermal Throttling र Battery पनि हुन्।
+
+यसैले निम्न प्रणाली राख्नुपर्छ।
+
+### **Adaptive Runtime Profiles**
+
+**Battery Saver**
+
+कम Power Consumption, सानो Context, कम Background Processing
+
+Low Resource
+
+**Balanced**
+
+CPU Threads, Context, Model Loading र Thermal Control को सन्तुलन
+
+Default Profile
+
+**Performance**
+
+उपलब्ध CPU/GPU Resources को उपयोग, थर्मल सीमाभित्र
+
+High Resource
+
+थप Features:
+
+1. Automatic RAM Monitoring
+2. Background Model Unloading
+3. Model Warm-up
+4. Context Size Control
+5. GPU/CPU Backend Benchmark
+6. Dynamic Thread Selection
+7. Battery-aware Scheduling
+8. Thermal-aware Scheduling
+9. Download Pause During High Temperature
+10. Inference Queue Management
+11. Model Cache Management
+12. Runtime Crash Recovery
+
+### **महत्वपूर्ण Model Optimization Rule**
+
+Model चलाउनुअघि अनुमानित Memory आवश्यकता गणना गर्ने:
+
+\\[ M\_{\text{total}} = M\_{\text{weights}}+ M\_{\text{KV}}+ M\_{\text{runtime}}+ M\_{\text{OS}} \\]
+
+यसमा सुरक्षित RAM Headroom पनि अनिवार्य राख्ने।
+
+Model ले उपलब्ध RAM भन्दा बढी Memory मागेमा जबर्जस्ती Load नगरी अर्को Quantization वा सानो Model सिफारिस गर्ने।
+
+## **11. Application को Complete Module Breakdown**
+
+यो Project लाई निम्न Modules मा विभाजन गर्नुपर्छ।
+
+| Module                  | जिम्मेवारी              |
+| ----------------------- | ----------------------- |
+| M01 – Dashboard         | Device र AI Overview    |
+| M02 – AI Workspace      | ChatGPT-जस्तो Interface |
+| M03 – Model Hub         | Model Discovery         |
+| M04 – Model Downloader  | Download/Import         |
+| M05 – Model Registry    | Model Metadata          |
+| M06 – Runtime Engine    | Local Inference         |
+| M07 – Optimizer         | Memory/Performance      |
+| M08 – Provider Manager  | Gemini/OpenRouter/Kimi  |
+| M09 – Smart Router      | Automatic Model Routing |
+| M10 – Agent Studio      | Agentic Workflows       |
+| M11 – Context Engine    | Context Engineering     |
+| M12 – Graph Engine      | Graph-based Execution   |
+| M13 – Memory Engine     | Short/Long-term Memory  |
+| M14 – MCP Manager       | Tool Integrations       |
+| M15 – Skills Manager    | Skill Discovery         |
+| M16 – Coding Studio     | Coding and Debugging    |
+| M17 – Research Studio   | Research and Citations  |
+| M18 – Image Studio      | Image Generation        |
+| M19 – Audio Studio      | Audio Processing        |
+| M20 – Video Studio      | Video Processing        |
+| M21 – Document Studio   | Document Processing     |
+| M22 – Local AI Server   | OpenAI-compatible API   |
+| M23 – Device Bridge     | USB/Wi-Fi Connection    |
+| M24 – Desktop Connector | OpenCode Integration    |
+| M25 – Security Center   | Permissions and Secrets |
+| M26 – Benchmark Center  | Performance Testing     |
+| M27 – Backup Manager    | Data Backup             |
+| M28 – Settings          | Customization           |
+
+## **12. Development Roadmap**
+
+मेरो सुझावमा सबै कुरा एकैपटक विकास नगर्ने। पहिले मुख्य Runtime र Connectivity प्रमाणित गर्ने, त्यसपछि Universal Workspace बनाउने।
+
+1. **Phase 1 – Foundation & Device Audit**
+   - Note10+ hardware detection
+   - Android OS and ABI detection
+   - RAM and storage profiling
+   - Architecture and API contracts
+   - UI design system
+   - Database schema
+
+   Acceptance: Device audit passes
+2. **Phase 2 – Local AI Runtime**
+   - llama.cpp integration
+   - GGUF model import
+   - Model download manager
+   - Quantization metadata
+   - Memory manager
+   - Inference benchmark
+
+   Acceptance: Offline inference works
+3. **Phase 3 – AI Model Hub**
+   - Gemini API
+   - OpenRouter API
+   - Kimi API
+   - Dynamic model catalog
+   - Daily updates
+   - Provider validation
+   - Model health monitoring
+
+   Acceptance: Verified models selectable
+4. **Phase 4 – Mobile AI Server**
+   - OpenAI-compatible endpoints
+   - Streaming
+   - API Authentication
+   - ADB USB connection
+   - Wi-Fi connection
+   - Laptop connectivity
+
+   Acceptance: OpenCode uses phone model offline
+5. **Phase 5 – Universal AI Workspace**
+   - Chat
+   - Coding
+   - Research
+   - Image
+   - Audio
+   - Video
+   - Documents
+
+   Acceptance: Each supported feature works end-to-end
+6. **Phase 6 – Agentic AI & Context Engineering**
+   - Agent orchestration
+   - Graph workflows
+   - RAG
+   - Long-term memory
+   - MCP
+   - Skills
+   - Approval workflows
+
+   Acceptance: Recoverable multi-step execution
+7. **Phase 7 – Desktop Integration**
+   - Desktop Connector
+   - OpenCode configuration
+   - Compatible coding clients
+   - Device pairing
+   - Session management
+
+   Acceptance: Mobile inference from Laptop
+8. **Phase 8 – Production Hardening**
+   - Security audit
+   - Performance audit
+   - Battery and thermal testing
+   - Crash recovery
+   - Accessibility
+   - Documentation
+   - Release APK
+
+   Acceptance: Production release criteria passed
+
+## **13. Production Acceptance Criteria**
+
+यी परीक्षणहरू पूरा नगरेसम्म Application लाई Complete भन्न मिल्दैन।
+
+| Test                 | Acceptance                                  |
+| -------------------- | ------------------------------------------- |
+| Local Model Download | Resume and checksum verified                |
+| Storage Import       | GGUF imported successfully                  |
+| Offline Chat         | Internet बन्द हुँदा चल्ने                   |
+| Cloud Chat           | Provider API validated                      |
+| Model Discovery      | Daily refresh functional                    |
+| Model Routing        | Correct capability-based routing            |
+| Memory Management    | No uncontrolled OOM                         |
+| USB Connection       | Laptop reaches mobile API                   |
+| OpenCode             | Local model generates response              |
+| Streaming            | Incremental token delivery                  |
+| RAG                  | Relevant local documents retrieved          |
+| Agent Workflow       | Checkpoint and recovery work                |
+| Security             | Unauthorized requests rejected              |
+| Battery              | Consumption measured                        |
+| Thermal              | Sustained load tested                       |
+| Multimodal           | Only genuinely supported modalities enabled |
+
+## **14. Project Repository Structure**
+
+म यस्तो Repository Structure सिफारिस गर्छु:
+
+```
+mindsparq-universal-ai/
+│
+├── android/
+│   ├── app/
+│   ├── core/
+│   ├── runtime/
+│   ├── model-hub/
+│   ├── downloader/
+│   ├── server/
+│   ├── device-bridge/
+│   ├── agents/
+│   ├── context-engine/
+│   ├── graph-engine/
+│   ├── memory/
+│   ├── providers/
+│   ├── security/
+│   └── features/
+│
+├── desktop/
+│   ├── src/
+│   ├── src-tauri/
+│   └── connectors/
+│
+├── shared/
+│   ├── api-contracts/
+│   ├── schemas/
+│   ├── model-metadata/
+│   └── protocol/
+│
+├── backend/
+│   ├── model-catalog/
+│   ├── provider-adapters/
+│   └── validation/
+│
+├── docs/
+│   ├── PRD.md
+│   ├── BRD.md
+│   ├── TRD.md
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── SECURITY.md
+│   ├── API.md
+│   ├── TESTING.md
+│   └── ACCEPTANCE.md
+│
+└── tests/
+    ├── unit/
+    ├── integration/
+    ├── runtime/
+    ├── performance/
+    └── security/
+```
+
+यो प्रस्तावित संरचना हो, Implementation सुरु भएपछि dependency र module boundaries अनुसार परिमार्जन गर्न सकिन्छ।
+
+## **15. अन्तिम Engineering निर्णय**
+
+म यो Project का लागि निम्न निर्णय सिफारिस गर्छु।
+
+| विषय                | निर्णय                               |
+| ------------------- | ------------------------------------ |
+| Product             | MindSparQ Universal AI               |
+| Primary Device      | Samsung Galaxy Note10+               |
+| Android             | Kotlin + Jetpack Compose             |
+| Inference           | llama.cpp                            |
+| Additional Runtime  | LiteRT-LM                            |
+| Local Format        | GGUF                                 |
+| Cloud AI            | Gemini + Kimi + OpenRouter           |
+| Coding Integration  | OpenCode first                       |
+| Local API           | OpenAI-compatible                    |
+| Laptop Connection   | ADB USB Forwarding + Wi-Fi           |
+| Agent Architecture  | Graph-based                          |
+| Memory              | SQLite + FTS5 + Vector               |
+| Context Engineering | Hybrid Retrieval + Context Budgeting |
+| Model Updates       | Daily + Manual Refresh               |
+| Security            | Keystore + Pairing + Permissions     |
+| Priority            | Offline-first + Free/Open Source     |
+
+### **एउटा महत्त्वपूर्ण Hardware Reality**
+
+तपाईंको पहिलेको Colibri मा प्रयोग गरिएको Qwen3.5-4B जस्तो Model पनि Note10+ मा वास्तविक Memory र Thermal परीक्षणपछि मात्र उपयुक्त ठहर गर्नुपर्छ। तपाईंको Ubuntu Laptop मा रहेको Intel i3-1005G1, लगभग 10GB RAM र Integrated Graphics लाई पनि छुट्टै Benchmark गर्नुपर्छ। दुवै Device मा समान Model चल्छ भन्ने मान्यता राख्नु हुँदैन।&#x20;
+
+# **16. Implementation सुरु गर्नुअघि अन्तिम निर्णय**
+
+मेरो सिफारिसमा यो Project लाई एउटा वास्तविक Production Application बनाउने। केवल UI Demo, Fake Model Download वा काम नगर्ने Image/Video बटन बनाउने होइन।
+
+तपाईंले Google AI Studio वा Antigravity मा प्रयोग गर्न मिल्ने Implementation Package पनि बनाउन सकिन्छ। त्यसमा प्रत्येक Phase को विस्तृत Instructions, API Contracts, Database Schema, Security Requirements, UI Specifications र Automated Test Criteria राखिनेछन्।
+
+तर पहिले यी दुई कुरा निश्चित हुनुपर्छ।
+
+**1. पहिलो Release कुन Device का लागि?**
+
+Samsung Galaxy Note10+ – पहिले पूर्ण रूपमा तयार गर्ने
+
+Note10+ र Redmi Note 10S दुवै एकैपटक
+
+**2. अन्तिम Product Scope**
+
+Android + Desktop + USB/Wi-Fi AI Server
+
+Android Application मात्र, Desktop Connector पछि
+
+Android + Windows + Linux + macOS + Cloud
+
+**3. Development Package**
+
+Complete PRD + BRD + TRD + Architecture + Implementation Prompts
+
+Google AI Studio का लागि Master Implementation Prompt
+
+Antigravity का लागि Complete Development Instructions
+
+Google AI Studio + Antigravity दुवैका लागि
+
+Confirm Development Direction
+
+**मेरो प्राथमिक सिफारिस:** पहिले Note10+ मा Local Runtime, Model Download, USB AI Server र OpenCode Integration पूर्ण रूपमा प्रमाणित गर्ने। त्यसपछि त्यही Core लाई Universal AI Workspace मा विस्तार गर्ने। यसरी तपाईंको सबैभन्दा महत्त्वपूर्ण उद्देश्य—मोबाइलको Model लाई Laptop को Offline Coding Engine बनाउने—सुरुमै वास्तविक रूपमा प्रमाणित हुन्छ।

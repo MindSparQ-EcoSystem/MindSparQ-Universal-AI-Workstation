@@ -1,0 +1,6 @@
+{
+  "name": "MindSparQ AI",
+  "description": "MindSparQ Universal AI workstation with local GGUF model manager, hardware profiler, Gemini high-thinking and cloud providers, agent workflows, and local OpenAI-compatible AI server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

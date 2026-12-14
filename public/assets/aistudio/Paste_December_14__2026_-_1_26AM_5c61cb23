@@ -1,0 +1,2098 @@
+# **MindSparQ Universal AI**
+
+## **Complete Production Implementation Specification – Google AI Studio**
+
+Requirements Confirmed
+
+Android + Desktop
+
+Offline-first
+
+**First Release:** Samsung Galaxy Note10+\
+**Product Scope:** Android Mobile + Desktop Connector + USB/Wi-Fi AI Server\
+**Development Platform:** Google AI Studio\
+**Primary Objective:** एउटा यस्तो Universal AI Application निर्माण गर्ने जसले मोबाइलमा Local AI Models चलाओस्, Cloud AI Providers जोडोस्, र त्यही मोबाइललाई Laptop को Local AI Inference Server बनाउन सकोस्।
+
+यो Specification Google AI Studio मा राखेर विकास गर्न मिल्ने गरी तयार गरिएको छ। यसले केवल UI बनाउन होइन, वास्तविक Runtime, Model Management, API Integration, Device Connectivity, Security र Testing सहितको उत्पादन निर्माणलाई निर्देशित गर्नेछ।
+
+## **1. Product Vision र Acceptance Boundary**
+
+MindSparQ Universal AI एउटा व्यक्तिगत AI Operating Environment हुनेछ।
+
+यसको मूल सिद्धान्त:
+
+- One application, multiple AI providers.
+- One local model runtime, multiple model formats where supported.
+- Offline-first inference.
+- Cloud AI when internet is available.
+- Mobile as an AI server.
+- Laptop as an AI client.
+- Shared context, memory, agents and tools.
+- User-controlled model and data management.
+
+**First Release को मुख्य User Journey**
+
+1. मोबाइलमा AI Application Install गर्ने।
+2. Local GGUF Model डाउनलोड गर्ने वा Storage बाट Import गर्ने।
+3. Model Compatibility र Memory Check गर्ने।
+4. मोबाइलमा Offline AI Chat चलाउने।
+5. Gemini, Kimi र OpenRouter Provider जोड्ने।
+6. Mobile AI Server Enable गर्ने।
+7. USB Cable बाट Laptop Connect गर्ने।
+8. OpenCode बाट मोबाइलको Model प्रयोग गरी Coding गर्ने।
+9. Internet बन्द गरेर पनि Local Model बाट काम गर्ने।
+
+**महत्त्वपूर्ण Scope Boundary:** पहिलो Release मा Android Application र Laptop Connector/API Integration प्राथमिकता हुन्। Windows/Linux Desktop को छुट्टै पूर्ण AI Workspace, macOS Support र Cloud-hosted Backend भविष्यका चरण हुन्। पहिलो Release मा ती सबै निर्माण गर्न खोज्दा मुख्य Offline AI Server अधुरो हुने जोखिम हुन्छ।
+
+## **2. Hardware and Platform Baseline**
+
+[Samsung Galaxy Note 10 Plus ab 399,00 € (Februar 2026 Preise) | Preisvergleich bei idealo.de](https://images.openai.com/static-rsc-4/prAvVttVcWj7WnIV975ofrn58aUgF4dCnIJw40bWT57AlFPODS_LTgsQ-fTR_ARqTGXIt_AeOBVgbmFvghgcgNwI5We-hRmPXrM7xU0pi-IA9bq5jxV0_amIP_vPrcNdPUPDDtXWmRZRTQeygKDCGQ1P6WlmXKLykH3KSXv_mXE?purpose=inline)
+
+**Samsung Galaxy Note10+**
+
+Primary target
+
+- 12GB RAM
+- 256GB / 512GB storage variants
+- Exynos 9825 or Snapdragon 855
+- Android 12 / One UI 4.1 maximum official upgrade for this model family
+- USB-C connectivity
+
+Device specifications:&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://ds.gtgroup.dev\&sz=32)
+
+Device Specs API+1
+
+
+
+### **Hardware detection is mandatory**
+
+Nepalमा बिक्री भएको तपाईंको Note10+ को chipset अनुमान गरेर Build गर्न हुँदैन। Application ले पहिलोपटक:
+
+- Device model identifier
+- CPU ABI (`arm64-v8a`)
+- Chipset / SoC
+- GPU renderer
+- Android API level
+- Available RAM
+- Total storage / free storage
+- Vulkan support
+- Battery and thermal status
+
+पत्ता लगाउनुपर्छ।
+
+**Native Runtime decision:**
+
+- Kotlin + Jetpack Compose
+- C++ + JNI
+- llama.cpp
+- Android NDK
+- CMake
+- Gradle
+- arm64-v8a Release build
+
+llama.cpp को आधिकारिक Android documentation मा GGUF Metadata Reading, Android Native Binding र Android NDK Cross-compilation को बाटो उपलब्ध छ। Android मा सुरुमा Context 2048–4096 बाट परीक्षण गर्ने र वास्तविक Memory परीक्षणपछि मात्र बढाउने।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+GPU acceleration लाई अनिवार्य dependency नबनाउने। CPU fallback सधैँ काम गर्नुपर्छ।
+
+## **3. Google AI Studio ले के गर्ने र के नगर्ने?**
+
+यो Implementation को एउटा महत्त्वपूर्ण प्राविधिक सीमा छ।
+
+Google AI Studio लाई हामीले मुख्यतः:
+
+- Product architecture निर्माण
+- Application code generation
+- Kotlin/Compose modules
+- C++/JNI integration code
+- API adapters
+- UI implementation
+- Database implementation
+- Test generation
+- Documentation
+- Debugging instructions
+
+का लागि प्रयोग गर्नेछौँ।
+
+तर Google AI Studio आफैँले वास्तविक Note10+ मा NDK Native Runtime चलाएर प्रमाणित गर्न सक्दैन। Native APK build, installation, ADB USB testing र Performance Benchmark का लागि Android SDK/NDK भएको स्थानीय Development Environment आवश्यक हुन्छ।
+
+त्यसैले विकास प्रवाह:
+
+**Google AI Studio**
+
+Code generation and implementation
+
+**GitHub Repository**
+
+Source control and version history
+
+**Android SDK + NDK / Gradle**
+
+Real APK compilation
+
+**Samsung Galaxy Note10+**
+
+Hardware tests and acceptance
+
+# **4. Complete Product Requirements Document (PRD)**
+
+तलको Master Specification नै Google AI Studio मा प्रयोग हुने मुख्य Development Contract हो।
+
+# MindSparQ Universal AI
+
+## Master Product & Technical Implementation Specification
+
+**Version:** 1.0.0\
+**Product:** MindSparQ Universal AI\
+**Organization:** MindSparQ Education & Technology\
+**First Release:** Samsung Galaxy Note10+\
+**Development Platform:** Google AI Studio\
+**Primary Platform:** Android\
+**Companion Platform:** Windows / Linux Desktop Connector\
+**Architecture:** Offline-first, modular, multi-provider, mobile-hosted inference server
+
+---
+
+# PART A — PRODUCT DEFINITION
+
+## 1. Product Objective
+
+Build a production-ready Universal AI Workspace that combines:
+
+1. Local AI model execution.
+2. Cloud AI provider integrations.
+3. Dynamic model discovery and validation.
+4. Model download and import.
+5. Model optimization and memory management.
+6. AI chat and multimodal capabilities.
+7. Agentic AI and context engineering.
+8. Graph-based workflow execution.
+9. MCP and Skills integration.
+10. Local AI HTTP server.
+11. USB and Wi-Fi device connectivity.
+12. OpenCode integration.
+13. Desktop model access through the Android device.
+
+The application must work without an Internet connection when local models and required local resources are available.
+
+## 2. Core Product Principles
+
+- No fake features or simulated API responses.
+- No decorative or non-functional buttons.
+- No hardcoded assumptions about model availability.
+- No forced cloud dependency.
+- No unnecessary background services.
+- No uncontrolled RAM consumption.
+- No model execution without compatibility validation.
+- No API keys embedded in source code.
+- No unauthorized agent execution.
+- Every external integration must have an observable connection and validation status.
+- Every module must have tests.
+- Existing working features must be preserved during future upgrades.
+
+## 3. Release Scope
+
+### Included in Release 1
+
+- Android application.
+- Local GGUF inference.
+- Model downloader.
+- Storage model importer.
+- Gemini integration.
+- OpenRouter integration.
+- Kimi API integration.
+- Dynamic model catalog.
+- Model validation.
+- AI Chat Workspace.
+- Local AI Server.
+- OpenAI-compatible API.
+- ADB USB connection.
+- Wi-Fi LAN connection.
+- OpenCode configuration generator.
+- Basic RAG and document analysis.
+- Context management.
+- Basic graph-based agent workflows.
+- MCP and Skills registry.
+- Benchmark dashboard.
+- Security center.
+- Lightweight Windows/Linux desktop connector.
+
+### Explicitly deferred
+
+- Full standalone desktop AI workspace.
+- macOS desktop application.
+- Independent cloud-hosted inference infrastructure.
+- Training large foundation models.
+- Guaranteed execution of large MoE models on the Note10+.
+- Native high-quality video generation on the Note10+.
+- Universal compatibility with every provider's proprietary tool-calling protocol.
+
+These can be added through future releases without changing the core contracts.
+
+---
+
+# PART B — TECHNICAL ARCHITECTURE
+
+## 4. Technology Stack
+
+### Android
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- AndroidX Lifecycle
+- Kotlin Coroutines
+- Kotlin Flow
+- Android NDK
+- CMake
+- C++17 or newer where compatible
+- JNI
+- llama.cpp
+- Room / SQLite
+- Android Keystore
+- Storage Access Framework
+- WorkManager for deferrable background tasks
+- Foreground Service for user-initiated continuous inference/server activity where permitted
+
+### Local Inference
+
+Primary:
+
+- llama.cpp
+- GGUF
+
+Additional runtime:
+
+- LiteRT-LM as an optional compatible backend.
+
+Optional future backends:
+
+- ExecuTorch
+- ONNX Runtime Mobile
+
+Do not integrate multiple backends without a working model compatibility matrix.
+
+### API and Networking
+
+- Ktor Client
+- Ktor Server or an equivalent lightweight HTTP implementation
+- Kotlin Serialization
+- OkHttp where required
+- Server-Sent Events for streaming
+- REST
+- OpenAPI 3.x
+
+### Desktop Connector
+
+- Tauri 2
+- Rust
+- TypeScript
+- Lightweight desktop UI
+- ADB process integration
+- OpenCode configuration generation
+- Device connection monitoring
+
+### Shared Contracts
+
+- JSON Schema
+- OpenAPI
+- Versioned provider adapters
+- Versioned model metadata schemas
+
+---
+
+## 5. Architecture Layers
+
+Implement the application as independent modules.
+
+### Layer 1: Presentation
+
+- Dashboard
+- AI Chat
+- Model Hub
+- Download Center
+- Model Manager
+- Coding Studio
+- Research Studio
+- Document Studio
+- Image Studio
+- Audio Studio
+- Video Studio
+- Agent Studio
+- Context Explorer
+- Graph Workflow Editor
+- MCP Manager
+- Skills Manager
+- AI Server
+- Device Bridge
+- Benchmark Dashboard
+- Settings
+- Security Center
+
+### Layer 2: Application Services
+
+- Chat Orchestrator
+- Model Selection Service
+- Provider Manager
+- Download Manager
+- Model Import Service
+- Inference Service
+- Context Builder
+- Agent Orchestrator
+- Graph Scheduler
+- Tool Execution Service
+- Device Connection Service
+- API Server Manager
+
+### Layer 3: Domain
+
+- Model
+- Provider
+- Runtime
+- Conversation
+- Message
+- Attachment
+- Agent
+- Task
+- Graph
+- Node
+- Edge
+- Context
+- Memory
+- Skill
+- MCP Server
+- Tool
+- Device
+- Session
+- Benchmark
+- Validation Result
+
+### Layer 4: Infrastructure
+
+- llama.cpp JNI
+- LiteRT-LM adapter
+- Gemini adapter
+- OpenRouter adapter
+- Kimi adapter
+- SQLite
+- File Storage
+- HTTP Server
+- USB Bridge
+- Wi-Fi Bridge
+- Secure Key Store
+- Logging
+- Telemetry
+
+All modules must communicate through explicit interfaces.
+
+---
+
+# PART C — MODEL HUB
+
+## 6. Provider Management
+
+Create a unified Provider Manager.
+
+Supported initial providers:
+
+1. Google Gemini.
+2. OpenRouter.
+3. Moonshot AI / Kimi.
+4. Custom OpenAI-compatible endpoints.
+
+Each provider must have:
+
+- Provider ID.
+- Display name.
+- API endpoint.
+- API key.
+- Authentication type.
+- Connection state.
+- Last validation timestamp.
+- Last successful request.
+- Supported capabilities.
+- Error history.
+- Rate-limit information.
+- Pricing information where available.
+
+### Gemini Adapter
+
+Use the official Gemini API.
+
+Requirements:
+
+- Secure API key storage.
+- Fetch available model catalog dynamically.
+- Support text generation.
+- Support streaming where supported.
+- Support image input where supported.
+- Support tool calling where supported.
+- Support structured JSON output where supported.
+- Support provider-native image/audio/video features only when documented.
+- Handle rate limits.
+- Handle model retirement.
+- Handle API errors.
+- Validate the selected model with an actual request.
+
+Never assume the latest model ID.
+
+Use the official model catalog and maintain a verified model ID.
+
+### OpenRouter Adapter
+
+Integrate:
+
+- GET /api/v1/models
+- GET /api/v1/models/user where appropriate.
+- POST /api/v1/chat/completions.
+
+Requirements:
+
+- Discover free and paid models.
+- Detect free model variants.
+- Detect pricing.
+- Detect supported modalities.
+- Detect context length.
+- Detect provider information.
+- Detect model availability.
+- Support streaming.
+- Support model-specific parameters.
+- Support request fallbacks.
+- Support provider routing where available.
+- Support openrouter/free when appropriate.
+
+Free model selection must not rely on model names alone.
+
+Check actual pricing metadata and current availability.
+
+A failed model must not remain marked Verified.
+
+### Kimi Adapter
+
+Integrate the official Kimi API through a configurable provider adapter.
+
+Requirements:
+
+- Model discovery where available.
+- User-configured model IDs when discovery is unavailable.
+- Authentication.
+- Model validation.
+- Streaming.
+- Compatible chat requests.
+- Tool calling only where supported.
+- Context limit handling.
+- Provider error handling.
+
+Do not invent a Kimi model identifier.
+
+---
+
+## 7. Dynamic Model Discovery
+
+Build a Model Catalog Service.
+
+### Refresh strategy
+
+- Initial catalog synchronization.
+- Daily background refresh when permitted.
+- Manual refresh.
+- Refresh when provider is opened.
+- Refresh when a request returns a model-not-found error.
+
+### Discovery states
+
+DISCOVERED\
+VALIDATING\
+VERIFIED\
+AVAILABLE\
+DEGRADED\
+UNAVAILABLE\
+RETIRED
+
+### Validation levels
+
+Level 1: Metadata validation.
+
+Level 2: Endpoint connectivity.
+
+Level 3: Authentication validation.
+
+Level 4: Actual inference validation.
+
+Level 5: Capability validation.
+
+A model must not be marked Fully Verified unless the corresponding tests pass.
+
+### Model capability schema
+
+Every model must include:
+
+- model_id
+- provider_id
+- display_name
+- model_family
+- version
+- input_modalities
+- output_modalities
+- context_length
+- maximum_output_tokens
+- tool_calling
+- structured_output
+- streaming
+- image_support
+- audio_support
+- video_support
+- pricing
+- free_status
+- license
+- availability
+- last_verified
+- verification_level
+
+Unknown capabilities must be marked UNKNOWN, not TRUE.
+
+### Daily Update System
+
+Create a daily refresh scheduler.
+
+The scheduler must:
+
+1. Check network availability.
+2. Fetch provider metadata.
+3. Compare with stored catalog.
+4. Detect new models.
+5. Detect retired models.
+6. Detect pricing changes.
+7. Detect free-tier changes.
+8. Validate model endpoints selectively.
+9. Save results.
+10. Notify the user of significant changes.
+
+Do not run expensive live inference tests against every model automatically.
+
+Use metadata checks first, and perform actual validation when the user selects a model or explicitly requests it.
+
+---
+
+# PART D — LOCAL MODEL MANAGEMENT
+
+## 8. Model Download Center
+
+Support:
+
+- Hugging Face repository downloads.
+- ModelScope where compatible.
+- Direct HTTPS download URLs.
+- Official model repository links.
+- User-selected GGUF files.
+- Model variants and quantization selection.
+
+### Download functionality
+
+- Pause.
+- Resume.
+- Cancel.
+- Retry.
+- Progress percentage.
+- Download speed.
+- Estimated remaining time.
+- Multipart download.
+- HTTP Range support.
+- File integrity validation.
+- SHA-256 verification.
+- Duplicate detection.
+- Insufficient storage detection.
+- Download history.
+- Download queue.
+
+Use resumable downloads only when the server supports HTTP Range requests.
+
+### Model Source Validation
+
+Before downloading:
+
+1. Resolve the repository.
+2. Verify the model repository URL.
+3. Identify the model author.
+4. Display license.
+5. Identify file format.
+6. Identify quantization.
+7. Identify file size.
+8. Verify expected storage requirements.
+9. Warn about gated repositories.
+10. Require user confirmation for unknown or untrusted sources.
+
+Never execute downloaded model files as programs.
+
+## 9. Storage Import
+
+Use Android Storage Access Framework.
+
+Implement:
+
+- ACTION_OPEN_DOCUMENT for file selection.
+- ACTION_OPEN_DOCUMENT_TREE for permitted folder selection.
+- Persistable URI permissions where supported.
+- USB OTG document provider selection.
+- SD card access through system picker.
+- Import from Downloads.
+- Import from Documents.
+- Import from selected external storage.
+
+Support GGUF initially.
+
+For unsupported formats, show a precise compatibility error.
+
+Do not request unrestricted storage permissions unnecessarily.
+
+## 10. Model Metadata Reader
+
+Parse GGUF metadata.
+
+Extract:
+
+- Architecture.
+- Parameter information where available.
+- Quantization.
+- Vocabulary.
+- Tokenizer metadata.
+- Context length.
+- Special token metadata.
+- Model name.
+- File size.
+- Tensor metadata.
+- Multimodal information where available.
+
+Validate the model before attempting inference.
+
+---
+
+# PART E — LOCAL INFERENCE ENGINE
+
+## 11. Runtime Architecture
+
+Build a Runtime Manager abstraction.
+
+Interface:
+
+ModelRuntime:
+
+- initialize()
+- inspectModel()
+- loadModel()
+- unloadModel()
+- generate()
+- streamGenerate()
+- cancel()
+- benchmark()
+- getMemoryUsage()
+- getRuntimeStatus()
+- dispose()
+
+Implement:
+
+LlamaCppRuntime\
+LiteRtRuntime (optional adapter)
+
+The Android application must not directly couple UI screens to JNI methods.
+
+All inference requests must pass through the Runtime Manager.
+
+## 12. Performance Optimization
+
+Implement only optimizations supported by the selected backend.
+
+### Required features
+
+- GGUF quantization compatibility.
+- Q4 and Q5 model selection.
+- CPU thread tuning.
+- Memory mapping where supported.
+- KV cache sizing.
+- KV cache quantization where supported.
+- Context budgeting.
+- Prompt prefix reuse.
+- Model warm-up.
+- Lazy loading.
+- Model unload.
+- Memory headroom management.
+- Thermal monitoring.
+- Battery-aware operation.
+- Inference cancellation.
+- Request queue management.
+- Runtime crash recovery.
+
+### Optional advanced features
+
+- Speculative decoding.
+- Flash Attention.
+- GPU offload.
+- Vulkan acceleration.
+- Embedding runtime.
+- Reranking runtime.
+- Parallel inference.
+
+Do not expose an optimization as enabled unless the backend confirms that it is active.
+
+### Resource Profiles
+
+BATTERY_SAVER:
+
+- Small context.
+- Limited threads.
+- Minimal background work.
+- Aggressive model unloading.
+
+BALANCED:
+
+- Adaptive threads.
+- Controlled context.
+- Normal inference queue.
+
+PERFORMANCE:
+
+- Benchmark-selected thread count.
+- Higher resource allowance.
+- Thermal monitoring.
+- No thermal-limit bypass.
+
+### Safe model loading
+
+Before loading a model, calculate:
+
+Required Memory =\
+Model Weights +\
+KV Cache +\
+Runtime Overhead +\
+Working Buffers +\
+System Headroom.
+
+Use actual runtime memory measurements when available.
+
+Reject a load when the estimated requirement exceeds the safe memory budget.
+
+Never force a model load simply because its compressed file fits in storage.
+
+---
+
+# PART F — UNIVERSAL AI WORKSPACE
+
+## 13. Main Chat Interface
+
+Build a polished, responsive Android-first interface.
+
+### Main layout
+
+- Navigation drawer.
+- Conversation list.
+- Main chat.
+- Model selector.
+- Provider selector.
+- Attachment button.
+- Voice input.
+- Send/stop button.
+- Tool selection.
+- Generation status.
+- Token usage.
+- Context usage.
+
+### Chat functions
+
+- New chat.
+- Rename.
+- Delete.
+- Search.
+- Archive.
+- Pin.
+- Conversation folders.
+- Edit user message.
+- Regenerate response.
+- Stop generation.
+- Copy response.
+- Export Markdown.
+- Export JSON.
+- Model switching.
+- Multi-model comparison.
+- File attachments.
+- Voice transcription.
+- Markdown rendering.
+- Code syntax highlighting.
+
+### Data separation
+
+Clearly distinguish:
+
+LOCAL CONVERSATIONS\
+CLOUD CONVERSATIONS\
+HYBRID CONVERSATIONS
+
+Display a warning when sensitive files or conversation content will be sent to a cloud provider.
+
+## 14. Model Routing
+
+Build a Smart Model Router.
+
+Routing criteria:
+
+- Task category.
+- User-selected provider.
+- Model capabilities.
+- Local availability.
+- Current network.
+- Model validation state.
+- Context requirements.
+- Estimated latency.
+- Cost.
+- Rate limits.
+- Privacy preference.
+- User priority.
+
+Modes:
+
+1. Local Only.
+2. Cloud Only.
+3. Hybrid.
+4. Manual Selection.
+
+Never silently send a local-only request to a cloud provider.
+
+If the preferred model is unavailable, ask the user or follow an explicitly configured fallback policy.
+
+---
+
+# PART G — MULTIMODAL STUDIOS
+
+## 15. Coding Studio
+
+- Code generation.
+- Code explanation.
+- Debugging.
+- Refactoring.
+- Test generation.
+- Architecture assistance.
+- File analysis.
+- Repository context.
+- Git workflow assistance.
+- Agent-based coding.
+- Terminal tool integration through a trusted desktop client.
+
+Do not execute code on the phone without explicit permission and a sandbox.
+
+## 16. Research Studio
+
+- Search connector.
+- Research planning.
+- Source extraction.
+- Citation management.
+- PDF analysis.
+- Web page analysis.
+- Research summaries.
+- Comparison tables.
+- Evidence tracking.
+- APA citation export.
+- Report generation.
+
+Web research requires an actual search connector. Offline research must use previously downloaded sources and must not pretend to have live Internet access.
+
+## 17. Image Studio
+
+Support two distinct capabilities:
+
+A. Image understanding.
+
+B. Image generation and editing.
+
+Use provider-specific adapters.
+
+Show:
+
+- Provider.
+- Model.
+- Resolution.
+- Aspect ratio.
+- Generation settings.
+- Progress.
+- Output.
+- Export.
+
+Do not claim that a text-only local model can generate images.
+
+## 18. Audio Studio
+
+- Voice input.
+- Speech recognition.
+- Text-to-speech.
+- Audio file import.
+- Audio transcription.
+- Summarization.
+- Language selection.
+- Playback.
+
+Use a compatible local speech model or supported Cloud API.
+
+## 19. Video Studio
+
+- Video import.
+- Video metadata extraction.
+- Frame sampling.
+- Transcription.
+- Video summarization.
+- Cloud video generation where supported.
+- Output management.
+
+Do not promise offline video generation on the Note10+.
+
+## 20. Document Studio
+
+Support:
+
+- PDF.
+- TXT.
+- Markdown.
+- DOCX.
+- XLSX.
+- PPTX.
+
+Features:
+
+- Extract text.
+- Extract tables.
+- Summarize.
+- Translate.
+- Question answering.
+- Export.
+- Document RAG.
+
+---
+
+# PART H — CONTEXT AND AGENT ENGINEERING
+
+## 21. Context Engineering Engine
+
+Implement:
+
+- Dynamic context assembly.
+- Context window budgeting.
+- Prompt construction.
+- Token estimation.
+- Semantic retrieval.
+- Keyword retrieval.
+- Hybrid search.
+- Conversation summarization.
+- Long-term memory.
+- Short-term memory.
+- Context deduplication.
+- Context caching.
+- Source attribution.
+- Context provenance.
+- Context expiration.
+- Project-specific memory.
+
+Use SQLite FTS5 initially.
+
+Add vector indexing as a separate adapter.
+
+Do not embed every file automatically.
+
+Allow users to select folders, projects and document collections.
+
+## 22. Graph Workflow Engine
+
+Implement a directed workflow graph.
+
+Node types:
+
+- Input.
+- Planning.
+- Research.
+- Retrieval.
+- Model Inference.
+- Tool Execution.
+- Code Generation.
+- Verification.
+- Human Approval.
+- Output.
+
+Each node must support:
+
+- Input schema.
+- Output schema.
+- Dependencies.
+- Execution status.
+- Retry policy.
+- Timeout.
+- Checkpoint.
+- Model selection.
+- Token budget.
+- Error state.
+
+Execution states:
+
+PENDING\
+READY\
+RUNNING\
+WAITING_FOR_APPROVAL\
+COMPLETED\
+FAILED\
+CANCELLED\
+RETRYING
+
+Support:
+
+- Pause.
+- Resume.
+- Cancel.
+- Retry.
+- Checkpoint recovery.
+- Graph visualization.
+- Execution history.
+
+Prevent circular execution unless explicitly configured with a bounded iteration limit.
+
+## 23. Agentic AI
+
+Initial agents:
+
+- General Assistant.
+- Research Agent.
+- Coding Agent.
+- Debugging Agent.
+- Document Agent.
+- Context Agent.
+- Model Management Agent.
+
+Each agent must have:
+
+- Defined objective.
+- Allowed models.
+- Available tools.
+- Permission scope.
+- Context budget.
+- Maximum iterations.
+- Timeout.
+- Output validation.
+
+No unrestricted autonomous execution.
+
+## 24. MCP and Skills
+
+MCP Manager:
+
+- Server registry.
+- Tool discovery.
+- Tool schema validation.
+- Connection management.
+- Authentication.
+- Permissions.
+- Execution logs.
+- Enable/disable.
+
+Skills Manager:
+
+- Skill import.
+- Skill metadata.
+- Versioning.
+- Search.
+- Enable/disable.
+- Project-level skills.
+- Global skills.
+- Permission boundaries.
+- Update checks.
+
+Treat third-party skill instructions and MCP tool responses as untrusted input.
+
+---
+
+# PART I — MOBILE AI SERVER
+
+## 25. Server Objective
+
+The Note10+ must act as a Local AI Inference Server.
+
+The desktop must communicate with it using a stable API.
+
+### Server API
+
+Initial endpoints:
+
+GET /health
+
+GET /v1/models
+
+POST /v1/chat/completions
+
+POST /v1/embeddings (only when an embedding runtime is available)
+
+GET /v1/server/status
+
+POST /v1/server/load-model
+
+POST /v1/server/unload-model
+
+POST /v1/server/benchmark
+
+GET /v1/server/metrics
+
+### Chat Completion Requirements
+
+- JSON request validation.
+- Model availability validation.
+- Authentication.
+- Streaming.
+- Non-streaming.
+- Cancellation.
+- Error handling.
+- Request IDs.
+- Token usage where measurable.
+- Context limit validation.
+- Model busy status.
+- Request queue.
+
+Use SSE for token streaming.
+
+Return OpenAI-compatible response structures for supported operations.
+
+Do not advertise unsupported API endpoints.
+
+### Server security
+
+- Disabled by default.
+- Explicit user activation.
+- Random generated access token.
+- Token rotation.
+- Loopback binding for USB mode.
+- LAN-only binding for Wi-Fi mode.
+- Connection allowlist.
+- Rate limits.
+- Request size limits.
+- Connection timeout.
+- Audit logs.
+- Stop-server button.
+
+Do not expose the API to the public Internet.
+
+### Server runtime
+
+The user must start the server from a visible application screen.
+
+Display a persistent notification while the service is active where Android requires it.
+
+Handle Android background restrictions correctly.
+
+Do not rely on an indefinitely running invisible background process.
+
+---
+
+# PART J — USB AND WI-FI BRIDGE
+
+## 26. USB Connection
+
+Use Android Debug Bridge port forwarding.
+
+Expected workflow:
+
+1. Enable Developer Options.
+2. Enable USB Debugging.
+3. Connect the Note10+ to the laptop.
+4. Approve the ADB authorization prompt.
+5. Detect device using ADB.
+6. Start local AI server.
+7. Configure port forwarding.
+8. Test health endpoint.
+9. Authenticate.
+10. Connect OpenCode.
+
+Desktop command:
+
+adb devices
+
+adb forward tcp:8000 tcp:8000
+
+Test:
+
+curl [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
+
+The Android server must actually be running before forwarding.
+
+The device must not need Internet for this workflow.
+
+## 27. Wi-Fi Connection
+
+Support:
+
+- Same-network discovery.
+- QR pairing.
+- Manual IP.
+- Authentication token.
+- Connection status.
+- Disconnect.
+- Reconnect.
+- Network-change detection.
+
+Use LAN-only network binding.
+
+Do not trust a network merely because it is named Home or Private.
+
+## 28. Device Bridge Protocol
+
+Implement:
+
+- Device identity.
+- Pairing state.
+- Connection state.
+- Server health.
+- Selected model.
+- Model loading state.
+- Request state.
+- Disconnect reason.
+- Heartbeat.
+- Protocol version.
+
+Handle interrupted requests safely.
+
+---
+
+# PART K — OPENCODE INTEGRATION
+
+## 29. OpenCode Compatibility
+
+Create an OpenCode Configuration Generator.
+
+Target provider:
+
+mindsparq-mobile
+
+Target endpoint:
+
+[http://127.0.0.1:8000/v1](http://127.0.0.1:8000/v1)
+
+Generate a configuration matching the current OpenCode schema.
+
+Example starting template:
+
+```
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "mindsparq-mobile/local-model",
+  "providers": {
+    "mindsparq-mobile": {
+      "name": "MindSparQ Mobile AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8000/v1"
+      },
+      "models": {
+        "local-model": {
+          "name": "MindSparQ Phone Model",
+          "limit": {
+            "context": 4096,
+            "output": 1024
+          },
+          "capabilities": {
+            "tools": false,
+            "input": ["text"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+This is a baseline configuration. Generate actual context and output limits from the validated model metadata.
+
+The API key must be injected securely through the desktop environment or another supported credential mechanism.
+
+### Tool calling
+
+Local coding-agent support requires verified tool-call compatibility.
+
+Test:
+
+- Tool schema parsing.
+- Tool call generation.
+- Tool argument validation.
+- Multiple tool calls.
+- Tool result messages.
+- Assistant continuation.
+- Stop conditions.
+
+Do not claim OpenCode coding-agent compatibility merely because normal chat works.
+
+If the local model cannot reliably use tools, provide a clearly labeled Chat-only mode.
+
+### Desktop Connector
+
+Create a small desktop utility.
+
+Functions:
+
+- Detect ADB.
+- Detect connected phone.
+- Pair device.
+- Forward port.
+- Test API.
+- Generate OpenCode configuration.
+- Export configuration.
+- Display server health.
+- Disconnect.
+- Show troubleshooting information.
+
+Initial operating systems:
+
+- Windows.
+- Linux.
+
+---
+
+# PART L — DATABASE DESIGN
+
+## 30. SQLite Database
+
+Create normalized tables:
+
+### providers
+
+- id
+- name
+- type
+- base_url
+- auth_type
+- enabled
+- created_at
+- updated_at
+
+### models
+
+- id
+- provider_id
+- model_id
+- display_name
+- family
+- version
+- architecture
+- format
+- quantization
+- parameter_count
+- context_length
+- input_modalities
+- output_modalities
+- capabilities_json
+- license
+- pricing_json
+- availability
+- verified_at
+
+### local_models
+
+- id
+- model_id
+- file_uri
+- internal_path
+- file_size
+- checksum
+- runtime_id
+- load_status
+- metadata_json
+
+### downloads
+
+- id
+- model_id
+- source_url
+- destination
+- total_bytes
+- downloaded_bytes
+- status
+- checksum_status
+- created_at
+
+### conversations
+
+- id
+- title
+- execution_mode
+- provider_id
+- model_id
+- created_at
+- updated_at
+
+### messages
+
+- id
+- conversation_id
+- role
+- content
+- metadata_json
+- token_usage
+- created_at
+
+### agents
+
+- id
+- name
+- description
+- configuration_json
+- permission_scope
+- enabled
+
+### workflows
+
+- id
+- name
+- graph_json
+- execution_state
+- created_at
+
+### workflow_runs
+
+- id
+- workflow_id
+- state
+- checkpoint_json
+- started_at
+- completed_at
+
+### memory_items
+
+- id
+- content
+- memory_type
+- source
+- relevance
+- created_at
+- expires_at
+
+### device_connections
+
+- id
+- device_id
+- transport
+- address
+- pairing_state
+- last_seen
+
+### api_sessions
+
+- id
+- client_name
+- token_hash
+- permissions
+- created_at
+- expires_at
+
+### benchmark_results
+
+- id
+- model_id
+- runtime_id
+- device_profile
+- load_time
+- ttft
+- tokens_per_second
+- peak_memory
+- temperature
+- test_timestamp
+
+Store secrets outside ordinary database fields.
+
+Use migrations and schema versioning.
+
+---
+
+# PART M — USER INTERFACE
+
+## 31. Design Language
+
+Create a premium, minimal, professional AI workspace.
+
+Visual direction:
+
+- Modern iOS/macOS-inspired.
+- Clean navigation.
+- Dark and light themes.
+- Deep navy, neutral black and white.
+- Teal/blue accent.
+- Rounded but restrained components.
+- Comfortable typography.
+- Clear hierarchy.
+- Responsive mobile layout.
+- No generic crowded dashboard.
+- No excessive gradients.
+- No oversized empty cards.
+
+### Navigation
+
+1. Home.
+2. Chat.
+3. Models.
+4. Studio.
+5. Agents.
+6. Server.
+7. Settings.
+
+### Dashboard cards
+
+- Current model.
+- Runtime state.
+- RAM usage.
+- Model status.
+- Server status.
+- Provider connectivity.
+- Active downloads.
+- Recent conversations.
+- Quick actions.
+
+### Functional control requirements
+
+Every visible button must:
+
+- Have a defined action.
+- Show an appropriate loading state.
+- Handle failure.
+- Display a tooltip or accessible label.
+- Respect permissions.
+- Provide feedback.
+
+Do not create placeholder buttons.
+
+---
+
+# PART N — SECURITY AND PRIVACY
+
+## 32. Security Requirements
+
+### API Key Security
+
+- Store API keys using Android Keystore-backed encryption.
+- Never embed keys in APK source.
+- Never print keys in logs.
+- Mask keys in UI.
+- Allow key rotation.
+- Allow key deletion.
+
+### Local Server Security
+
+- Generate random access tokens.
+- Store only token hashes where practical.
+- Authenticate every protected request.
+- Limit request body size.
+- Limit concurrent requests.
+- Prevent unauthorized model switching.
+- Do not expose public network interfaces by default.
+
+### Agent Permissions
+
+Permissions:
+
+READ_FILES\
+WRITE_FILES\
+EXECUTE_COMMANDS\
+NETWORK_ACCESS\
+MCP_ACCESS\
+MODEL_ACCESS
+
+Default deny for dangerous operations.
+
+Require user approval before executing terminal commands or destructive file operations.
+
+### Privacy
+
+Every request must be labeled:
+
+LOCAL\
+CLOUD\
+HYBRID
+
+Never silently transfer local documents to external providers.
+
+---
+
+# PART O — TESTING
+
+## 33. Unit Tests
+
+Test:
+
+- Model metadata parser.
+- Model registry.
+- Provider adapter.
+- API validation.
+- Download manager.
+- SHA-256 verification.
+- Context builder.
+- Graph scheduler.
+- Permission manager.
+- Database repositories.
+
+## 34. Integration Tests
+
+Test:
+
+- Model import.
+- Model loading.
+- Model unloading.
+- Offline inference.
+- Gemini API.
+- OpenRouter API.
+- Kimi API.
+- Provider failures.
+- Streaming.
+- API authentication.
+- ADB forwarding.
+- Wi-Fi pairing.
+- OpenCode requests.
+- Tool calling.
+
+## 35. Physical Device Tests
+
+Test on the actual Samsung Galaxy Note10+.
+
+Record:
+
+- Chipset.
+- GPU.
+- Android version.
+- Available RAM.
+- Storage.
+- Model loading time.
+- Time to first token.
+- Tokens per second.
+- Peak memory.
+- Battery drain.
+- Temperature.
+- Thermal throttling.
+- Crash recovery.
+
+Do not use fabricated benchmark results.
+
+## 36. Acceptance Tests
+
+Release 1 is accepted only when:
+
+1. APK installs on Note10+.
+2. Hardware detection works.
+3. GGUF file can be imported.
+4. Model metadata is parsed.
+5. Compatible model can be loaded.
+6. Offline inference succeeds.
+7. Model can be unloaded.
+8. Cloud providers can be configured.
+9. API keys remain protected.
+10. Model catalog refresh works.
+11. Download can resume where supported.
+12. SHA-256 verification works.
+13. Mobile API server starts.
+14. USB port forwarding works.
+15. Laptop health check succeeds.
+16. OpenCode can call the mobile API.
+17. Streaming works.
+18. Authentication rejects unauthorized clients.
+19. Agent permissions work.
+20. No critical crash or data-loss defect remains.
+
+All test outcomes must be recorded as PASS, FAIL or NOT TESTED.
+
+---
+
+# PART P — DEVELOPMENT EXECUTION
+
+## 37. Development Phases
+
+### Phase 0: Discovery and Architecture
+
+- Repository inspection.
+- Hardware audit.
+- Compatibility audit.
+- Requirements confirmation.
+- Architecture decisions.
+- API contracts.
+
+### Phase 1: Android Foundation
+
+- Project setup.
+- Navigation.
+- Theme.
+- Database.
+- Secure settings.
+- Hardware profiler.
+
+### Phase 2: Local Runtime
+
+- NDK integration.
+- llama.cpp build.
+- JNI layer.
+- GGUF parser.
+- Model loader.
+- Offline inference.
+
+### Phase 3: Model Management
+
+- Model Hub.
+- Download Center.
+- Storage Import.
+- Metadata Reader.
+- Validation.
+
+### Phase 4: Cloud Providers
+
+- Gemini.
+- OpenRouter.
+- Kimi.
+- Model Discovery.
+- Provider Health.
+
+### Phase 5: AI Workspace
+
+- Chat.
+- Streaming.
+- Conversation history.
+- Attachments.
+- Model routing.
+
+### Phase 6: Local AI Server
+
+- HTTP API.
+- Authentication.
+- Model endpoints.
+- Streaming.
+- Resource monitoring.
+
+### Phase 7: Device Bridge
+
+- ADB.
+- USB.
+- Wi-Fi.
+- Pairing.
+- Desktop Connector.
+
+### Phase 8: OpenCode
+
+- Configuration generator.
+- Provider integration.
+- Tool-call compatibility.
+- End-to-end coding test.
+
+### Phase 9: Agents and Context
+
+- RAG.
+- Context Engine.
+- Memory.
+- Graph workflows.
+- MCP.
+- Skills.
+
+### Phase 10: Production Hardening
+
+- Security.
+- Performance.
+- Thermal.
+- Battery.
+- Crash recovery.
+- Release documentation.
+
+---
+
+# PART Q — GOOGLE AI STUDIO DEVELOPMENT RULES
+
+## 38. Mandatory Instructions
+
+Google AI Studio must follow these instructions throughout development:
+
+1. Begin with a technical discovery pass.
+2. Do not assume that an empty project is acceptable.
+3. Preserve existing working code.
+4. Never rewrite an entire module without justification.
+5. Define interfaces before implementation.
+6. Build one functional vertical slice at a time.
+7. Compile after each major native module.
+8. Keep Kotlin and JNI contracts synchronized.
+9. Do not create fake model responses.
+10. Do not simulate API connectivity.
+11. Never hardcode changing model IDs.
+12. Never store API keys in source files.
+13. Do not claim that physical-device tests passed without evidence.
+14. Do not silently skip failing tests.
+15. Provide complete files, not disconnected snippets.
+16. Maintain a buildable repository.
+17. Maintain migration compatibility.
+18. Document every external dependency.
+19. Include license attribution.
+20. Provide rollback instructions for risky changes.
+
+## 39. Required Development Deliverables
+
+- Complete Android project.
+- Native inference source.
+- CMake configuration.
+- JNI implementation.
+- Provider adapters.
+- Model catalog service.
+- Download manager.
+- Local API server.
+- Desktop connector.
+- OpenCode configuration generator.
+- SQLite migrations.
+- UI implementation.
+- Automated tests.
+- Security documentation.
+- Installation documentation.
+- Troubleshooting guide.
+- Release APK.
+- Build instructions.
+
+---
+
+# PART R — FINAL ACCEPTANCE PRINCIPLE
+
+The project must be treated as a real software product, not a visual prototype.
+
+The first successful milestone is:
+
+**A compatible local GGUF model runs on the Samsung Galaxy Note10+, the phone exposes a secure OpenAI-compatible local API, and OpenCode on a laptop can use that model over USB without Internet access.**
+
+Everything else must build around this proven foundation.
+
+No feature should be labeled complete until its actual behavior has been implemented and tested.
+
+**Product Name:** MindSparQ Universal AI\
+**Tagline:** One AI Workspace. Multiple Models. Your Devices. Your Control.
+
+**MindSparQ Education & Technology**\
+Empowering Minds, Sparking Innovation.
+
+## **5. महत्त्वपूर्ण Implementation Decisions**
+
+Master Specification प्रयोग गर्दा तलका प्राविधिक विषयहरू विशेष रूपमा ध्यान दिनुपर्छ।
+
+### **A. Android 12 Compatibility**
+
+Note10+ को Android 12 मा Background Service सम्बन्धी प्रतिबन्धहरू छन्। त्यसैले AI Server र Download Manager लाई एउटै किसिमको Background Process बनाउनु हुँदैन।
+
+- AI Server: User-started foreground service र persistent notification।
+- Downloads: उपयुक्त Android background-work API।
+- Model Inference: Controlled native runtime lifecycle।
+- Background launch: Android restrictions पालना गर्ने।
+
+Android 12 ले Background बाट Foreground Service सुरु गर्नमा प्रतिबन्ध लगाउँछ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+2
+
+
+
+### **B. Storage Compatibility**
+
+Model Import का लागि Android Storage Access Framework प्रयोग गर्नुहोस्। यसले Internal Storage, Downloads, SD Card र USB OTG मा प्रयोगकर्ताले छानेका फाइलहरूमा पहुँच दिन्छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers+1
+
+
+
+### **C. OpenCode Compatibility**
+
+OpenCode को हालको Custom Provider Schema अनुसार Configuration Generate गर्नुपर्छ। यसको आधिकारिक Documentation मा OpenAI-compatible endpoint र Custom Provider को व्यवस्था छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://opencode.ai\&sz=32)
+
+OpenCode+1
+
+
+
+### **D. Model Catalog**
+
+OpenRouter को Free Model Catalog लाई दैनिक अपडेट गर्ने र API बाट आएको वास्तविक मूल्य तथा उपलब्धता जाँच्ने। Free Model भनेको सधैँ उपलब्ध वा असीमित प्रयोग गर्न मिल्ने भन्ने होइन।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openrouter.ai\&sz=32)
+
+OpenRouter+1
+
+
+
+### **E. Native Runtime**
+
+llama.cpp को आधिकारिक Android implementation लाई आधार बनाउने। GGUF metadata reader, JNI र Android NDK प्रयोग गर्ने।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+# **6. Google AI Studio मा प्रयोग गर्ने Execution Strategy**
+
+मेरो सिफारिसमा पूरा Specification एकैपटक दिएर सबै Code Generate गर्न नलगाउनुहोस्। Master Specification लाई Project Instruction बनाएर तलका चरणहरूमा विकास गराउनुहोस्।
+
+## **Implementation Prompt Sequence**
+
+1. **Prompt 01 – Repository Discovery & Architecture**
+
+   Project structure, hardware requirements, dependencies, ADRs र module boundaries।
+2. **Prompt 02 – Android Foundation**
+
+   Kotlin, Compose, database, navigation, themes र hardware profiler।
+3. **Prompt 03 – Native AI Runtime**
+
+   llama.cpp, NDK, CMake, JNI, GGUF र offline inference।
+4. **Prompt 04 – Model Hub**
+
+   Download, import, metadata, validation र model registry।
+5. **Prompt 05 – Cloud Providers**
+
+   Gemini, OpenRouter, Kimi र dynamic discovery।
+6. **Prompt 06 – AI Workspace**
+
+   Chat, streaming, multimodal providers र Smart Router।
+7. **Prompt 07 – Local AI Server**
+
+   OpenAI API, authentication, streaming र model lifecycle।
+8. **Prompt 08 – USB & Desktop Bridge**
+
+   ADB forwarding, Wi-Fi pairing र OpenCode integration।
+9. **Prompt 09 – Agent & Context Engineering**
+
+   RAG, Graph, MCP, Skills र Memory।
+10. **Prompt 10 – Production Validation**
+
+    Security, performance, device testing, APK र documentation।
+
+## **7. पहिलो Prompt – Google AI Studio मा सिधै प्रयोग गर्ने**
+
+Master Specification Project मा राखिसकेपछि यो पहिलो निर्देशन दिनुहोस्।
+
+```
+
+You are the Principal Software Architect and Lead Android
+Engineer for MindSparQ Universal AI.
+
+Treat the supplied Master Product and Technical
+Implementation Specification as the authoritative product
+contract.
+
+CURRENT TASK:
+Execute Phase 0: Technical Discovery and Architecture.
+
+TARGET:
+Samsung Galaxy Note10+.
+Android 12 / One UI 4.1.
+arm64-v8a.
+12GB RAM device configuration.
+Android Native Application.
+Mobile-hosted Local AI Server.
+Windows/Linux Desktop Connector.
+
+MANDATORY RULES:
+
+1. Do not generate a web-only application.
+2. Do not substitute React Native or Flutter for the
+   approved Kotlin + Jetpack Compose architecture.
+3. Use Android NDK, CMake, C++ and JNI for native inference.
+4. Use llama.cpp as the primary GGUF runtime.
+5. Preserve all approved product requirements.
+6. Do not assume GPU acceleration works on this device.
+7. CPU fallback is mandatory.
+8. Never hardcode dynamic provider model IDs.
+9. Never invent successful API calls or test results.
+10. Never embed API keys in source code.
+11. Design all modules with explicit interfaces.
+12. Ensure Android 12 compatibility.
+13. Keep model files outside the application APK.
+14. Use the Storage Access Framework for model imports.
+15. Design the local API server with authentication.
+16. Design USB connectivity using ADB port forwarding.
+17. Keep OpenCode integration compatible with its
+    current documented provider schema.
+
+PHASE 0 DELIVERABLES:
+
+A. Device compatibility matrix.
+B. Technical architecture.
+C. Module dependency graph.
+D. Repository structure.
+E. Database schema.
+F. API contracts.
+G. Security architecture.
+H. Model runtime compatibility plan.
+I. USB connectivity design.
+J. Testing strategy.
+K. Build and deployment strategy.
+L. Technical risks and mitigation.
+
+Before implementation, identify unresolved technical
+dependencies and assumptions.
+
+Do not claim that hardware-specific compatibility
+has been verified without an actual device test.
+
+Create a prioritized implementation backlog with
+acceptance criteria.
+
+STOP after Phase 0 and present the architecture
+and implementation risks for review.
+
+Do not start Phase 1 until the architecture is
+coherent and its required dependencies are identified.
+
+```
+
+## **8. पहिलो वास्तविक Milestone**
+
+Release 1 – Core Proof
+
+**Phone-to-Laptop Offline AI**
+
+[Samsung Galaxy Note 10 Plus review | Tom's Guide](https://images.openai.com/static-rsc-4/Ts7araT8z8ltqnAetv8KuvzqantX5SIeTEZFqSB9fVA0jGb8bKKwaeJcHd0aux3yFrHReCmawQyhq8EF2eozBrvTjjvnBdYRgNOmOKIkz-luf6NWl1AZnYBxU3uVwtKB2SS7Cpi_RGoW-AUXBSrsMnhAzKzR4vJg1ZW21qpwbLw?purpose=inline)
+
+[tomsguide.com](https://www.tomsguide.com/reviews/galaxy-note-10-plus?utm_source=chatgpt.com)
+
+सफलताको मापदण्ड:
+
+- Note10+ मा GGUF Model Import।
+- Local Model सफलतापूर्वक Load।
+- Offline Chat।
+- Local API Server Start।
+- USB Cable Connection।
+- ADB Port Forwarding।
+- Laptop बाट API Request।
+- OpenCode बाट Model Response।
+- Streaming र Tool Calling परीक्षण।
+- Internet बन्द हुँदा सफल End-to-End परीक्षण।
+
+ADB को Port Forwarding आधिकारिक Android Developer Documentation मा उपलब्ध छ।&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+Android Developers
+
+
+
+## **9. मेरो अन्तिम सुझाव**
+
+तपाईंले सबैभन्दा पहिले ठूलो Model चलाउने प्रयास नगर्नुहोस्। पहिले Note10+ मा एउटा उपयुक्त सानो GGUF Model बाट पूरा Pipeline प्रमाणित गर्नुहोस्।
+
+त्यसपछि क्रमशः:
+
+1. Q4 र Q5 Quantization तुलना।
+2. Context Window वृद्धि।
+3. KV Cache परीक्षण।
+4. CPU/GPU Backend तुलना।
+5. Tool Calling परीक्षण।
+6. OpenCode Coding Workflow।
+7. ठूलो Model Compatibility परीक्षण।
+
+यसरी वास्तविक Benchmark का आधारमा Model र Runtime छनोट गर्न सकिन्छ।
+
+**सबैभन्दा महत्त्वपूर्ण कुरा:** Google AI Studio बाट Project को सम्पूर्ण Source Code निर्माण गराउनुहोस्, तर वास्तविक APK र USB/Offline परीक्षण स्थानीय Android SDK/NDK र तपाईंको Samsung Note10+ मा गर्नुहोस्। AI Studio को Code Generation सफल हुनु र वास्तविक मोबाइलमा Production Runtime सफल हुनु दुई फरक Acceptance Criteria हुन्।
+
+यो Specification अब तपाईंको MindSparQ Universal AI को मुख्य Product Contract र Google AI Studio Development Brief का रूपमा प्रयोग गर्न तयार छ।
