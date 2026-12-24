@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "organization": "MindSparQ-EcoSystem",
+  "repository": "MindSparQ-Universal-AI-Workstation",
+  "visibility": "PUBLIC",
+  "description": "MindSparQ Universal AI workstation with local GGUF model manager, hardware profiler, Gemini high-thinking and cloud providers, agent workflows, and local OpenAI-compatible AI server.",
+  "primary_language": "Kotlin",
+  "default_branch": "main",
+  "topics": [
+    "ai-workstation",
+    "android",
+    "applications",
+    "kotlin"
+  ],
+  "status": "Initial integration; project audit pending",
+  "preserve_existing_architecture": true,
+  "audit_before_modification": true,
+  "no_secrets_in_git": true,
+  "production_deployment_requires_approval": true
+}
